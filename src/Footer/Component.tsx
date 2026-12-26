@@ -8,9 +8,9 @@ export async function Footer() {
   const link = 'py-2 text-lg font-semibold hover:underline underline-offset-4'
   return (
     <footer className="bg-ink text-paper">
-      <div className="wrap flex flex-col gap-12 py-12 md:flex-row md:items-end md:justify-between md:py-16">
-        <Logo className="w-48 md:w-80" />
-        <div className="flex gap-16 md:gap-24">
+      <div className="wrap flex flex-col-reverse gap-10 pt-10 pb-8 md:flex-row md:items-end md:justify-between md:py-16">
+        <Logo className="w-full md:w-80" />
+        <div className="grid grid-cols-2 md:flex md:gap-24">
           <ul>{footer.menu.map((l) => <li key={l.link}><CMSLink {...l} className={`${link} inline-block`} /></li>)}</ul>
           <ul>
             {footer.social.map((l) => (

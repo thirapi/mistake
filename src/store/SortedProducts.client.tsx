@@ -26,7 +26,7 @@ export function SortedProducts({ products }: { products: Product[] }) {
           </select>
         </label>
       </div>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-5 md:gap-y-12">
+      <div className="-mx-4 grid grid-cols-2 gap-x-0.5 gap-y-7 md:mx-0 md:gap-x-5 md:gap-y-12">
         {list.map((p, i) => <ProductCard key={p.slug} product={p} preload={i < 2} />)}
       </div>
     </>

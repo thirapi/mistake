@@ -31,9 +31,14 @@
 @utility btn-line { @apply inline-flex min-h-12 items-center justify-center border border-ink px-6 font-semibold transition-colors hover:bg-ink hover:text-paper; }
 @utility textlink { @apply underline decoration-1 underline-offset-4 hover:decoration-2; }
 
+.gates { --open: 1.4; --info: inset(0); }
+
 /* Satu gerakan pembuka: panel foto terbuka ke samping seperti gerbang lipat. */
 @media (prefers-reduced-motion: no-preference) {
   .gate { animation: gate 0.9s cubic-bezier(0.7, 0, 0.15, 1) both; animation-delay: calc(var(--i) * 0.12s); }
+  /* Selama gerbang pembuka jalan, panel belum menanggapi kursor. Klik tetap berfungsi. */
+  .gates { animation: gates-wait 1.3s; }
+  @keyframes gates-wait { from, to { --open: 1; --info: inset(0 0 100% 0); } }
   .gate-title { animation: gate 0.6s cubic-bezier(0.7, 0, 0.15, 1) 0.6s both; }
   @keyframes gate { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   .drawer[open] { animation: drawer 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }

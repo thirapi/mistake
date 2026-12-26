@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Media } from '@/components/Media'
+import { Swiper } from '@/components/Swiper.client'
 import { rupiah } from '@/lib/format'
 import type { Product } from '@/types/content'
 import { useCart } from './Cart.client'
@@ -20,17 +21,21 @@ export function ProductDetail({ product }: { product: Product }) {
 
   return (
     <div className="lg:grid lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pt-4">
-      <div key={color?.id} className="no-bar flex snap-x snap-mandatory gap-1 overflow-x-auto lg:col-span-8 lg:grid lg:grid-cols-2 lg:gap-3 lg:self-start">
+      <div className="lg:col-span-8 lg:self-start">
+        <Swiper key={color?.id} bars="bottom-3 text-ink lg:hidden" className="lg:grid lg:grid-cols-2 lg:gap-3">
         {photos.map(({ photo, worn }, i) => (
-          <div key={photo.src} className={`h-[clamp(14rem,100svh-19.5rem,110vw)] w-[88vw] shrink-0 snap-start overflow-hidden bg-stage md:w-[60vw] lg:aspect-4/5 lg:h-auto lg:w-auto ${photos.length % 2 && i === 0 ? 'lg:col-span-2' : ''}`}>
-            <Media photo={photo} sizes="(min-width: 1024px) 34vw, 88vw" preload={i === 0} className={`size-full ${worn ? 'object-cover' : 'object-contain mix-blend-multiply'}`} />
+          <div key={photo.src} className={`h-[clamp(14rem,100svh-16rem,125vw)] w-full shrink-0 snap-start overflow-hidden bg-stage lg:aspect-4/5 lg:h-auto lg:w-auto ${photos.length % 2 && i === 0 ? 'lg:col-span-2' : ''}`}>
+            <Media photo={photo} sizes="(min-width: 1024px) 34vw, 100vw" preload={i === 0} className={`size-full ${worn ? 'object-cover' : 'object-contain mix-blend-multiply'}`} />
           </div>
         ))}
+        </Swiper>
       </div>
-      <div className="px-4 pt-6 md:px-8 lg:sticky lg:top-20 lg:col-span-4 lg:self-start lg:px-0 lg:pt-2">
-        <h1 className="text-4xl md:text-5xl">{product.name}</h1>
-        <p className="mt-2 text-2xl tabular-nums">{rupiah(product.price)}</p>
-        <p className="mt-5 max-w-[32rem] text-lg">{product.description}</p>
+      <div className="px-4 pt-5 md:px-8 lg:sticky lg:top-20 lg:col-span-4 lg:self-start lg:px-0 lg:pt-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 lg:block">
+          <h1 className="text-[clamp(1.75rem,9vw,2.75rem)] lg:text-5xl">{product.name}</h1>
+          <p className="text-xl tabular-nums lg:mt-2 lg:text-2xl">{rupiah(product.price)}</p>
+        </div>
+        <p className="mt-3 max-w-[32rem] text-lg lg:mt-5">{product.description}</p>
         {product.colors && (
           <fieldset className="mt-6">
             <legend className="mb-2 font-semibold">Warna</legend>

@@ -70,7 +70,10 @@ export function CartProvider({ products, order, children }: { products: Product[
     setItems((old) => old.map((i) => same(i, line) ? { ...i, qty: i.qty + by } : i).filter((i) => i.qty > 0))
 
   const text = orderText(lines, total)
-  const copy = () => navigator.clipboard.writeText(text).then(() => setCopied('ya'), () => setCopied('gagal'))
+  const copy = async () => {
+    // navigator.clipboard tidak ada di alamat http biasa; teksnya ditampilkan untuk disalin sendiri.
+    try { await navigator.clipboard.writeText(text); setCopied('ya') } catch { setCopied('gagal') }
+  }
 
   return (
     <CartContext value={cart}>

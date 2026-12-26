@@ -23,9 +23,9 @@ export default async function ProductPage({ params }: Props) {
     <>
       <ProductDetail key={slug} product={product} />
       <section className="wrap pt-16 pb-20 md:pt-24 md:pb-28">
-        <h2 className="mb-6 text-3xl md:mb-8 md:text-4xl">Lainnya dari {product.collection}</h2>
-        <div className="no-bar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-3 md:gap-x-5 md:px-0">
-          {others.map((p) => <div key={p.slug} className="w-[44vw] shrink-0 snap-start md:w-auto"><ProductCard product={p} /></div>)}
+        <h2 className="mb-6 text-4xl md:mb-8 md:text-4xl">Lainnya dari {product.collection}</h2>
+        <div className="no-bar -mx-4 flex snap-x gap-0.5 overflow-x-auto md:mx-0 md:grid md:grid-cols-3 md:gap-x-5">
+          {others.map((p) => <div key={p.slug} className="w-[46vw] shrink-0 snap-start md:w-auto"><ProductCard product={p} /></div>)}
         </div>
       </section>
     </>

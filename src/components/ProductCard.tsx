@@ -15,8 +15,8 @@ export function ProductCard({ product, preload }: { product: Product; preload?: 
           <Media photo={back} sizes={sizes} className="absolute inset-0 size-full object-cover opacity-0 mix-blend-multiply transition-opacity duration-200 [@media(hover:hover)]:group-hover:opacity-100" />
         )}
       </div>
-      <h3 className="mt-3 text-base font-semibold tracking-normal md:text-lg">{product.name}</h3>
-      <p className="tabular-nums">{rupiah(product.price)}</p>
+      <h3 className="mt-3 max-md:px-4 text-base font-semibold tracking-normal md:text-lg">{product.name}</h3>
+      <p className="tabular-nums max-md:px-4">{rupiah(product.price)}</p>
     </Link>
   )
 }
