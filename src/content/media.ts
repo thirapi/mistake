@@ -31,5 +31,4 @@ export const news = {
   boys: photo('news/boys-of-downtown', 1800, 2400, 'Dua kaus Boys of Downtown dipakai', '50% 60%'),
   boysProduk: photo('news/boys-of-downtown-produk', 1080, 1350, 'Barang koleksi Boys of Downtown'),
   fingerboard: photo('news/fingerboard', 1800, 2250, 'Enam papan fingerboard Mistake di lengan'),
-  bricks: photo('news/bricks-tee', 1440, 1797, 'Bricks Tee putih', '50% 40%'),
 }

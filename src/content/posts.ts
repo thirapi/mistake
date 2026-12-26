@@ -62,13 +62,4 @@ export const posts: Post[] = [
     },
     photos: [news.boysProduk],
   },
-  {
-    slug: 'bricks-tee',
-    title: 'Bricks Tee',
-    date: '2026-04-11',
-    excerpt: 'Kaus putih “Build brick by brick”.',
-    cover: news.bricks,
-    body: ['Kaus putih dengan tulisan “Stop wishing for a better life, build brick by brick”.'],
-    cta: { label: 'Buka Shopee', link: 'https://shopee.co.id/mistake.idn' },
-  },
 ]
