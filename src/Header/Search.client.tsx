@@ -28,7 +28,7 @@ export function Search({ products, news }: { products: Product[]; news: NewsHit[
 
   return (
     <>
-      <button type="button" onClick={() => dialog.current?.showModal()} aria-label="Cari" className="p-2 md:p-3"><SearchIcon strokeWidth={1.75} /></button>
+      <button type="button" onClick={() => dialog.current?.showModal()} aria-label="Cari" className="p-2 max-xs:px-1.5 md:p-3"><SearchIcon size={22} strokeWidth={1.75} /></button>
       <dialog
         ref={dialog}
         aria-label="Cari"

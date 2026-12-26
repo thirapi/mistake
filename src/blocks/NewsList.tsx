@@ -9,7 +9,7 @@ export async function NewsList({ title, limit }: Extract<Block, { blockType: 'ne
   return (
     <section className="wrap py-14 md:py-24">
       <div className="mb-6 flex items-end justify-between gap-4 md:mb-10">
-        <h2 className="text-[clamp(2.25rem,11.5vw,3.5rem)] md:text-5xl">{title}</h2>
+        <h2 className="text-[clamp(1.625rem,7.5vw,2.25rem)] md:text-5xl">{title}</h2>
         <Link href="/news" className="textlink py-2 font-semibold">Semua news</Link>
       </div>
       <div className="grid gap-x-5 gap-y-6 sm:grid-cols-3">

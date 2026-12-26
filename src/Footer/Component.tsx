@@ -9,7 +9,7 @@ export async function Footer() {
   return (
     <footer className="bg-ink text-paper">
       <div className="wrap flex flex-col-reverse gap-10 pt-10 pb-8 md:flex-row md:items-end md:justify-between md:py-16">
-        <Logo className="w-full md:w-80" />
+        <Logo className="w-full md:w-96" />
         <div className="grid grid-cols-2 md:flex md:gap-24">
           <ul>{footer.menu.map((l) => <li key={l.link}><CMSLink {...l} className={`${link} inline-block`} /></li>)}</ul>
           <ul>

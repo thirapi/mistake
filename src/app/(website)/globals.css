@@ -10,11 +10,22 @@
   --color-tag: #f58cb0;
   --font-sans: var(--font-inter-tight), 'Helvetica Neue', Arial, sans-serif;
   --breakpoint-xs: 26rem;
+  /* Skala teks situs. Ubah di sini untuk membesarkan atau mengecilkan semuanya. */
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 0.9375rem;
+  --text-xl: 1.0625rem;
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 1.75rem;
+  --text-5xl: 2rem;
+  --text-6xl: 2.5rem;
+  --text-7xl: 3rem;
 }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-paper text-ink font-sans antialiased; font-size: 1rem; line-height: 1.5; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-size: var(--text-base); line-height: 1.5; }
   h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; line-height: 1.04; font-weight: 700; }
   p { text-wrap: pretty; }
   button, select { cursor: pointer; }

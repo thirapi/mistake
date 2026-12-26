@@ -121,8 +121,8 @@ export function CartProvider({ products, children }: { products: Product[]; chil
 export function CartButton() {
   const { count, open } = useCart()
   return (
-    <button type="button" onClick={open} aria-label={`Buka keranjang, ${count} barang`} className="relative p-2 md:p-3">
-      <ShoppingBag strokeWidth={1.75} />
+    <button type="button" onClick={open} aria-label={`Buka keranjang, ${count} barang`} className="relative p-2 max-xs:px-1.5 md:p-3">
+      <ShoppingBag size={22} strokeWidth={1.75} />
       {count > 0 && <span className="absolute top-0 right-0 md:top-1 md:right-0.5 min-w-5 bg-tag px-1 text-center text-xs leading-5 font-bold tabular-nums">{count}</span>}
     </button>
   )

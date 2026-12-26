@@ -40,7 +40,7 @@ export function ProductDetail({ product }: { product: Product }) {
       </div>
       <div className="px-4 pt-5 md:px-8 lg:sticky lg:top-20 lg:col-span-4 lg:self-start lg:px-0 lg:pt-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 lg:block">
-          <h1 className="text-[clamp(1.75rem,9vw,2.75rem)] lg:text-5xl">{product.name}</h1>
+          <h1 className="text-[clamp(1.5rem,6.6vw,2.25rem)] lg:text-5xl">{product.name}</h1>
           <p className="text-xl tabular-nums lg:mt-2 lg:text-2xl">{rupiah(product.price)}</p>
         </div>
         <p className="mt-3 max-w-[32rem] text-lg lg:mt-5">{product.description}</p>

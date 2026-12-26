@@ -37,7 +37,7 @@ export async function Campaign({ title, subtitle, panels }: Extract<Block, { blo
         })}
       </Swiper>
       <div className="gate-title pointer-events-none absolute bottom-5 left-4 md:bottom-8 md:left-8">
-        <h1 className="strip pb-[0.06em] text-[clamp(3rem,15.6vw,5rem)] sm:text-[clamp(3rem,8.6vw,8.5rem)] leading-[1] tracking-[-0.045em]">{title}</h1>
+        <h1 className="strip pb-[0.06em] text-[clamp(2.25rem,11.5vw,3.5rem)] sm:text-[clamp(2.5rem,5.6vw,5.5rem)] leading-[1] tracking-[-0.045em]">{title}</h1>
         <p className="strip mt-1.5 py-0.5 text-xl font-bold tracking-[-0.02em] md:mt-2.5 md:py-1 md:text-3xl">{subtitle}</p>
       </div>
     </section>
