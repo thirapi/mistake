@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0b0b0b;
+  --color-paper: #ffffff;
+  --color-stage: #f1f1ef;
+  --color-muted: #5f5f5b;
+  --color-line: #dededa;
+  /* Label pink yang dijahit di setiap barang Mistake */
+  --color-tag: #f58cb0;
+  --font-sans: var(--font-inter-tight), 'Helvetica Neue', Arial, sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-size: 1rem; line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; line-height: 1.04; font-weight: 700; }
+  p { text-wrap: pretty; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  ::selection { background: var(--color-tag); }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[100rem] px-4 md:px-8; }
+
+/* Strip teks putih, cara Mistake menulis judul di posternya. */
+@utility strip { @apply block w-fit bg-paper px-2.5 text-ink md:px-4; }
+
+@utility btn { @apply inline-flex min-h-12 items-center justify-center bg-ink px-6 font-semibold text-paper transition-colors hover:bg-tag hover:text-ink disabled:opacity-40; }
+@utility btn-line { @apply inline-flex min-h-12 items-center justify-center border border-ink px-6 font-semibold transition-colors hover:bg-ink hover:text-paper; }
+@utility textlink { @apply underline decoration-1 underline-offset-4 hover:decoration-2; }
+
+/* Satu gerakan pembuka: panel foto terbuka ke samping seperti gerbang lipat. */
+@media (prefers-reduced-motion: no-preference) {
+  .gate { animation: gate 0.9s cubic-bezier(0.7, 0, 0.15, 1) both; animation-delay: calc(var(--i) * 0.12s); }
+  .gate-title { animation: gate 0.6s cubic-bezier(0.7, 0, 0.15, 1) 0.6s both; }
+  @keyframes gate { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .drawer[open] { animation: drawer 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes drawer { from { transform: translateX(100%); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.drawer::backdrop { background: rgb(11 11 11 / 0.45); }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
