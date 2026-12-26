@@ -10,8 +10,8 @@ export default async function NewsPage() {
     <div className="wrap pt-8 pb-20 md:pt-12 md:pb-28">
       <h1 className="mb-6 text-5xl md:mb-10 md:text-7xl">News</h1>
       <NewsCard post={first} lead />
-      <div className="mt-12 grid gap-x-5 gap-y-12 sm:grid-cols-2 md:mt-16">
-        {rest.map((post) => <NewsCard key={post.slug} post={post} />)}
+      <div className="mt-8 grid gap-x-5 gap-y-6 sm:grid-cols-2 sm:gap-y-12 md:mt-16">
+        {rest.map((post) => <NewsCard key={post.slug} post={post} row />)}
       </div>
     </div>
   )

@@ -35,7 +35,7 @@ export type Product = {
 export type Post = { slug: string; title: string; date: string; excerpt: string; cover: Photo; body: string[]; list?: { heading: string; rows: [string, string][] }; photos?: Photo[]; cta?: Link }
 
 export type Block =
-  | { blockType: 'campaign'; title: string; subtitle: string; cta: Link; panels: { photo: Photo; product: string }[] }
-  | { blockType: 'productGrid'; title: string; text?: string }
+  | { blockType: 'campaign'; title: string; subtitle: string; panels: { photo: Photo; product: string }[] }
+  | { blockType: 'productGrid'; title: string }
   | { blockType: 'closeUp'; photo: Photo; title: string; text: string; product: string }
   | { blockType: 'newsList'; title: string; limit: number }

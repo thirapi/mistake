@@ -22,8 +22,8 @@ export function ProductDetail({ product }: { product: Product }) {
     <div className="lg:grid lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pt-4">
       <div key={color?.id} className="no-bar flex snap-x snap-mandatory gap-1 overflow-x-auto lg:col-span-8 lg:grid lg:grid-cols-2 lg:gap-3 lg:self-start">
         {photos.map(({ photo, worn }, i) => (
-          <div key={photo.src} className={`aspect-4/5 w-[88vw] shrink-0 snap-start overflow-hidden bg-stage md:w-[60vw] lg:w-auto ${photos.length % 2 && i === 0 ? 'lg:col-span-2' : ''}`}>
-            <Media photo={photo} sizes="(min-width: 1024px) 34vw, 88vw" preload={i === 0} className={`size-full object-cover ${worn ? '' : 'mix-blend-multiply'}`} />
+          <div key={photo.src} className={`h-[clamp(14rem,100svh-19.5rem,110vw)] w-[88vw] shrink-0 snap-start overflow-hidden bg-stage md:w-[60vw] lg:aspect-4/5 lg:h-auto lg:w-auto ${photos.length % 2 && i === 0 ? 'lg:col-span-2' : ''}`}>
+            <Media photo={photo} sizes="(min-width: 1024px) 34vw, 88vw" preload={i === 0} className={`size-full ${worn ? 'object-cover' : 'object-contain mix-blend-multiply'}`} />
           </div>
         ))}
       </div>
@@ -47,10 +47,13 @@ export function ProductDetail({ product }: { product: Product }) {
             </div>
           </fieldset>
         ) : product.needsSize && <p className="mt-6">Tulis ukuranmu di DM saat memesan, nanti stoknya dicek Mistake.</p>}
-        <button type="button" disabled={missingSize} onClick={() => add({ slug: product.slug, color: color?.id, size })} className="btn mt-6 w-full max-w-[32rem]">
-          {missingSize ? 'Pilih ukuran dulu' : 'Masukkan keranjang'}
-        </button>
-        <ul className="mt-8 max-w-[32rem] list-disc space-y-1.5 pl-5 marker:text-tag">
+        <div className="sticky bottom-0 z-10 -mx-4 mt-3 bg-paper px-4 py-3 md:-mx-8 md:px-8 lg:static lg:mx-0 lg:p-0 lg:pt-3">
+          <button type="button" disabled={missingSize} onClick={() => add({ slug: product.slug, color: color?.id, size })} className="btn w-full max-w-[32rem]">
+            {missingSize ? 'Pilih ukuran dulu' : 'Masukkan keranjang'}
+          </button>
+        </div>
+        <p className="mt-1 max-w-[32rem] text-sm text-muted lg:mt-3">Pesanan dikirim lewat DM Instagram Mistake.</p>
+        <ul className="mt-6 max-w-[32rem] list-disc space-y-1.5 pl-5 marker:text-tag">
           {product.details.map((d) => <li key={d}>{d}</li>)}
         </ul>
       </div>

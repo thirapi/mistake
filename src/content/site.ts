@@ -36,14 +36,13 @@ export const home: Block[] = [
     blockType: 'campaign',
     title: 'Doom Flipper',
     subtitle: 'cocacobra x mistake',
-    cta: { label: 'Lihat koleksi', link: '/shop' },
     panels: [
       { photo: campaign.gerbang, product: 'marked-pants' },
       { photo: campaign.traumaTee, product: 'trauma-tee' },
       { photo: campaign.unclosedCap, product: 'unclosed-cap' },
     ],
   },
-  { blockType: 'productGrid', title: 'Koleksi Doom Flipper' },
+  { blockType: 'productGrid', title: 'Semua sudah bisa dipesan' },
   {
     blockType: 'closeUp',
     photo: campaign.markedPants,

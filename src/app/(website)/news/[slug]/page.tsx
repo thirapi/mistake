@@ -24,11 +24,14 @@ export default async function PostPage({ params }: Props) {
   const photos = [post.cover, ...(post.photos ?? [])]
   return (
     <div className="wrap pt-8 pb-20 md:pt-12 md:pb-28">
-      <article className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+      <article className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+        <div className="max-lg:contents lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          <div className="max-lg:order-1">
           <h1 className="text-4xl md:text-6xl">{post.title}</h1>
           <time dateTime={post.date} className="mt-4 block text-muted">{tanggal(post.date)}</time>
-          <div className="mt-6 max-w-[34rem] space-y-4 text-lg">
+          </div>
+          <div className="max-lg:order-3 lg:mt-6">
+          <div className="max-w-[34rem] space-y-4 text-lg">
             {post.body.map((text) => <p key={text}>{text}</p>)}
           </div>
           {post.list && (
@@ -42,14 +45,15 @@ export default async function PostPage({ params }: Props) {
             </div>
           )}
           {post.cta && <CMSLink {...post.cta} className="btn mt-8" />}
+          </div>
         </div>
-        <div className="space-y-3 md:space-y-5 lg:col-span-7">
-          {photos.map((photo, i) => <Media key={photo.src} photo={photo} sizes="(min-width: 1024px) 58vw, 100vw" preload={i === 0} />)}
+        <div className="max-lg:contents lg:col-span-7 lg:space-y-5">
+          {photos.map((photo, i) => <Media key={photo.src} photo={photo} sizes="(min-width: 1024px) 58vw, 100vw" preload={i === 0} className={i === 0 ? 'max-lg:order-2 max-lg:-mx-4 max-lg:w-screen max-lg:max-w-none md:max-lg:-mx-8' : 'max-lg:order-4'} />)}
         </div>
       </article>
-      <h2 className="mt-20 mb-6 text-3xl md:mt-28 md:mb-8 md:text-4xl">News lainnya</h2>
-      <div className="grid gap-x-5 gap-y-12 sm:grid-cols-2">
-        {others.map((p) => <NewsCard key={p.slug} post={p} />)}
+      <h2 className="mt-14 mb-6 text-3xl md:mt-28 md:mb-8 md:text-4xl">News lainnya</h2>
+      <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+        {others.map((p) => <NewsCard key={p.slug} post={p} row />)}
       </div>
     </div>
   )

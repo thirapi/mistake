@@ -17,10 +17,10 @@ export function SortedProducts({ products }: { products: Product[] }) {
   const list = compare ? [...products].sort(compare) : products
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+      <div className="mb-6 flex items-end justify-between gap-4 md:mb-10">
         <h1 className="text-5xl md:text-7xl">Shop</h1>
         <label className="flex items-center gap-2">
-          <span className="text-muted">Urutkan</span>
+          <span className="text-muted max-sm:sr-only">Urutkan</span>
           <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof sorts)} className="h-11 bg-stage px-3 font-semibold">
             {Object.entries(sorts).map(([id, { label }]) => <option key={id} value={id}>{label}</option>)}
           </select>

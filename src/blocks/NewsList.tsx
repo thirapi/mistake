@@ -12,8 +12,8 @@ export async function NewsList({ title, limit }: Extract<Block, { blockType: 'ne
         <h2 className="text-3xl md:text-5xl">{title}</h2>
         <Link href="/news" className="textlink py-2 font-semibold">Semua news</Link>
       </div>
-      <div className="grid gap-x-5 gap-y-10 md:grid-cols-3">
-        {posts.map((post) => <NewsCard key={post.slug} post={post} />)}
+      <div className="grid gap-x-5 gap-y-6 sm:grid-cols-3">
+        {posts.map((post, i) => <NewsCard key={post.slug} post={post} row={i > 0} />)}
       </div>
     </section>
   )
