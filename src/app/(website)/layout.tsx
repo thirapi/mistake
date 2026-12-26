@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter_Tight } from 'next/font/google'
 import type { ReactNode } from 'react'
-import { Footer } from '@/Footer/Component'
-import { Header } from '@/Header/Component'
 import { getProducts, getSite } from '@/lib/content'
 import { CartProvider } from '@/store/Cart.client'
 import './globals.css'
@@ -23,17 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function WebsiteLayout({ children }: { children: ReactNode }) {
-  const [site, products] = await Promise.all([getSite(), getProducts()])
+  const products = await getProducts()
   return (
     <html lang="id" className={sans.variable}>
       <body>
         <a href="#isi" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-tag focus:px-4 focus:py-3">
           Langsung ke isi
         </a>
-        <CartProvider products={products} order={site.order}>
-          <Header />
-          <main id="isi">{children}</main>
-          <Footer />
+        <CartProvider products={products}>
+          {children}
         </CartProvider>
       </body>
     </html>

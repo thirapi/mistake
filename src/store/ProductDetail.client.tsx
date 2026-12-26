@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Media } from '@/components/Media'
 import { Swiper } from '@/components/Swiper.client'
 import { rupiah } from '@/lib/format'
@@ -13,7 +13,15 @@ export function ProductDetail({ product }: { product: Product }) {
   const { add } = useCart()
   const [color, setColor] = useState(product.colors?.[0])
   const [size, setSize] = useState<string>()
+  const sizes = useRef<HTMLFieldSetElement>(null)
   const missingSize = Boolean(product.sizes?.length) && !size
+
+  const submit = () => {
+    if (!missingSize) return add({ slug: product.slug, color: color?.id, size })
+    // Di ponsel pilihan ukuran bisa berada di bawah layar.
+    sizes.current?.scrollIntoView({ block: 'center' })
+    sizes.current?.querySelector('button')?.focus({ preventScroll: true })
+  }
 
   // Warna yang dipilih selalu tampil paling depan.
   const shots = color ? [product.photos[color.photo], ...product.photos.filter((_, i) => i !== color.photo)] : product.photos
@@ -45,19 +53,18 @@ export function ProductDetail({ product }: { product: Product }) {
           </fieldset>
         )}
         {product.sizes?.length ? (
-          <fieldset className="mt-6">
+          <fieldset ref={sizes} className="mt-6">
             <legend className="mb-2 font-semibold">Ukuran</legend>
             <div className="flex flex-wrap gap-2">
               {product.sizes.map((s) => <button key={s} type="button" aria-pressed={s === size} onClick={() => setSize(s)} className={option}>{s}</button>)}
             </div>
           </fieldset>
-        ) : product.needsSize && <p className="mt-6">Tulis ukuranmu di DM saat memesan, nanti stoknya dicek Mistake.</p>}
+        ) : null}
         <div className="sticky bottom-0 z-10 -mx-4 mt-3 bg-paper px-4 py-3 md:-mx-8 md:px-8 lg:static lg:mx-0 lg:p-0 lg:pt-3">
-          <button type="button" disabled={missingSize} onClick={() => add({ slug: product.slug, color: color?.id, size })} className="btn w-full max-w-[32rem]">
-            {missingSize ? 'Pilih ukuran dulu' : 'Masukkan keranjang'}
+          <button type="button" onClick={submit} className="btn w-full max-w-[32rem]">
+            {missingSize ? 'Pilih ukuran' : 'Masukkan keranjang'}
           </button>
         </div>
-        <p className="mt-1 max-w-[32rem] text-sm text-muted lg:mt-3">Pesanan dikirim lewat DM Instagram Mistake.</p>
         <ul className="mt-6 max-w-[32rem] list-disc space-y-1.5 pl-5 marker:text-tag">
           {product.details.map((d) => <li key={d}>{d}</li>)}
         </ul>

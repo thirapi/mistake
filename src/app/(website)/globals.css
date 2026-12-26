@@ -48,13 +48,15 @@
   .sheet-shade { animation: shade 0.2s ease-out; }
   @keyframes shade { from { opacity: 0; } }
   .drawer[open] { animation: drawer 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .search[open] { animation: search 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes search { from { opacity: 0; transform: translateY(-1rem); } }
   @keyframes drawer { from { transform: translateX(100%); } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-.drawer::backdrop { background: rgb(11 11 11 / 0.45); }
+.drawer::backdrop, .search::backdrop { background: rgb(11 11 11 / 0.45); }
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }
 
 /* Halaman di belakang panel ponsel tidak ikut tergulir. */
-@media (width < 40rem) { html:has([data-sheet]) { overflow: hidden; } }
+@media (width < 40rem) { html:has([data-sheet], dialog[open]) { overflow: hidden; } }

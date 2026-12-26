@@ -3,10 +3,11 @@ import { campaign, products as p } from './media'
 
 const collection = 'Doom Flipper'
 
-// Nama dan harga dari caption Instagram @mistake.idn, 18 Desember 2026.
+// Nama dan harga dari caption Instagram @mistake.idn, 18 Desember 2026. Ukuran dari Shopee, 26 Desember 2026.
 export const products: Product[] = [
   {
     slug: 'trauma-tee',
+    keywords: ['kaus', 'kaos', 'baju', 'tshirt', 't-shirt', 'hitam'],
     name: 'Trauma Tee',
     collection,
     price: 200000,
@@ -14,10 +15,11 @@ export const products: Product[] = [
     details: ['Sablon besar di dada', 'Tag Mistake kecil di punggung atas', 'Potongan boxy, lengan jatuh sampai siku'],
     photos: [p.teeDepan, p.teeBelakang],
     worn: [campaign.traumaTee, campaign.topiDekat],
-    needsSize: true,
+    sizes: ['S', 'M', 'L', 'XL'],
   },
   {
     slug: 'marked-pants',
+    keywords: ['celana', 'jeans', 'hitam'],
     name: 'Marked Pants',
     collection,
     price: 345000,
@@ -25,10 +27,11 @@ export const products: Product[] = [
     details: ['Bordir kobra di saku belakang kanan', 'Tag Mistake di sisi kaki dan pinggang belakang', 'Label pink di jahitan saku'],
     photos: [p.pantsDepan, p.pantsBelakang],
     worn: [campaign.markedPants, campaign.gerbang],
-    needsSize: true,
+    sizes: ['S', 'M', 'L', 'XL'],
   },
   {
     slug: 'unclosed-cap',
+    keywords: ['topi', 'hat', 'navy', 'biru'],
     name: 'Unclosed Cap',
     collection,
     price: 185000,
@@ -39,6 +42,7 @@ export const products: Product[] = [
   },
   {
     slug: 'outtag-socks',
+    keywords: ['kaus kaki', 'kaos kaki', 'sock'],
     name: 'Outtag Socks',
     collection,
     price: 55000,

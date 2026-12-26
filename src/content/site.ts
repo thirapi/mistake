@@ -29,6 +29,8 @@ export const site: Site = {
     ],
   },
   order: { instagram: 'https://ig.me/m/mistake.idn', shopee: 'https://shopee.co.id/mistake.idn' },
+  // Contoh, belum dikonfirmasi Mistake.
+  checkout: { payments: [{ id: 'qris', label: 'QRIS' }, { id: 'transfer', label: 'Transfer bank' }] },
 }
 
 export const home: Block[] = [

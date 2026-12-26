@@ -10,6 +10,7 @@ export type Site = {
   header: { menu: Link[]; announcement?: { text: string; url: string; /** ISO, pengumuman hilang sendiri sesudah waktu ini */ until: string } }
   footer: { menu: Link[]; social: Link[] }
   order: { instagram: string; shopee: string }
+  checkout: { payments: { id: string; label: string }[] }
 }
 
 export type Variant = { id: string; label: string; photo: number }
@@ -26,10 +27,9 @@ export type Product = {
   photos: Photo[]
   worn: Photo[]
   colors?: Variant[]
-  /** Kosong = belum ada data ukuran dari Mistake; pembeli diarahkan bertanya lewat DM. */
   sizes?: string[]
-  /** true untuk barang yang perlu ukuran, walau daftarnya belum ada */
-  needsSize?: boolean
+  /** Kata lain yang mungkin diketik pembeli di pencarian. */
+  keywords?: string[]
 }
 
 export type Post = { slug: string; title: string; date: string; excerpt: string; cover: Photo; body: string[]; list?: { heading: string; rows: [string, string][] }; photos?: Photo[]; cta?: Link }

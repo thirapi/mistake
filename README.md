@@ -21,15 +21,22 @@ https://thirapi.github.io/mistake/ terbit otomatis tiap push ke `main` (`.github
 | `src/lib/content.ts` | Satu-satunya pintu data |
 | `src/types/content.ts` | Bentuk data |
 | `src/blocks` | Blok beranda, dipetakan lewat `blockType` di `RenderBlocks.tsx` |
-| `src/store` | Keranjang, detail produk, urutan |
+| `src/store` | Keranjang, checkout, detail produk, urutan |
+
+## Pencarian dan login
+
+Pencarian ada di `src/Header/Search.client.tsx`, dan mencari di nama, koleksi, warna, deskripsi, serta `keywords` produk.
+`/login` masih pratinjau dan tidak menyimpan apa pun. Susunannya mengikuti login pembeli Exantara (email, password, Google).
 
 ## Pemesanan
 
-Mistake menerima pesanan lewat DM. Keranjang menyusun daftar pesanan, menyalinnya, lalu membuka DM Instagram. Belum ada pembayaran di situs.
+Produk, keranjang, lalu `/checkout` (alamat, pengiriman, pembayaran). Checkout masih pratinjau: data tidak disimpan atau dikirim,
+dan langkah terakhir menyalin pesanan untuk DM Instagram. Saat backend siap, ganti `setDone(true)` di `Checkout.client.tsx`
+dengan pembuatan pesanan, dan hapus pemberitahuan pratinjaunya. Pilihan pembayaran di `site.ts` masih contoh.
 
 ## Perlu dari Mistake
 
-- Ukuran Trauma Tee dan Marked Pants. Isi `sizes` di `products.ts`, pilihan ukuran langsung muncul.
+- Metode pembayaran, kurir, dan ongkir untuk checkout.
 - Harga setelah diskon akhir tahun per barang. Sekarang yang tampil harga normal; pengumuman diskon hilang sendiri 2 Januari 2027.
 - Bahan dan perawatan. Keterangan produk sekarang ditulis dari yang terlihat di foto.
 - File logo asli. `Logo.tsx` dijiplak dari foto profil Linktree.
@@ -39,4 +46,4 @@ Mistake menerima pesanan lewat DM. Keranjang menyusun daftar pesanan, menyalinny
 
 1. `site.header`, `site.footer` ke header dan footer template; `home` ke `pages[0].components` (`blockType` menjadi `styleId`).
 2. `products.ts` ke store, `posts.ts` ke blog.
-3. Ganti isi fungsi di `src/lib/content.ts`; komponen tidak berubah. Keranjang DM diganti checkout Exantara.
+3. Ganti isi fungsi di `src/lib/content.ts`; komponen tidak berubah. Checkout pratinjau diganti checkout Exantara.
